@@ -53,14 +53,32 @@
   el.addEventListener('pointerleave',()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry');});
  }
 
+ /* Change the version whenever the wording changes, and everyone is asked to read it again. */
+ const NOTICE={version:'2026-12-28',html:`<p><b>AI and book content.</b> Eynex Books may use Google's AI to convert or tidy book content, including unpublished drafts. On Google's free service, Google may use that content and the AI's replies to improve its products, and human reviewers may read them.</p><p>Your account details and reading history are not sent to the AI. If you send us writing or artwork to publish, ask us before we run it through AI. <a href="privacy.html" target="_blank">Privacy Policy</a></p>`};
+ /* Signed-in people who have not read the current notice must tick it before carrying on. */
+ function showNotice(){
+  const box=document.createElement('div');box.className='modal-backdrop notice';
+  box.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="notice-title"><h2 id="notice-title">Please read</h2>${NOTICE.html}<label class="check"><input type="checkbox" id="notice-tick"> I have read this notice.</label><div class="form-actions"><button class="button button-ghost" id="notice-out">Sign out</button><button class="button button-dark" id="notice-go" disabled>Continue</button></div></div>`;
+  document.body.append(box);document.body.classList.add('locked');
+  const tick=box.querySelector('#notice-tick'),go=box.querySelector('#notice-go');
+  tick.onchange=()=>go.disabled=!tick.checked;
+  go.onclick=async()=>{go.disabled=true;try{await EmzyDB.auth.ackNotice(NOTICE.version);box.remove();document.body.classList.remove('locked');}catch(e){go.disabled=false;toast('Could not save. Try again.');}};
+  box.querySelector('#notice-out').onclick=async()=>{await EmzyDB.auth.signOut();location.reload();};
+  /* keep keys (page turns, fullscreen) away from the page behind */
+  addEventListener('keydown',e=>{if(box.isConnected)e.stopPropagation();},true);
+ }
+
  document.addEventListener('DOMContentLoaded',async()=>{
+  const legal=/(terms|privacy|copyright|cookies|guidelines|contact)(\.html)?$/.test(location.pathname);
   const f=document.querySelector('[data-footer]');
   if(f)f.innerHTML=`<a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="copyright.html">Copyright & takedown</a><a href="cookies.html">Cookies & storage</a><a href="guidelines.html">Content rules</a><a href="contact.html">Contact / report</a><span>© ${new Date().getFullYear()} Eynex Books · <a href="mailto:eynexventures@gmail.com">eynexventures@gmail.com</a> · <a href="tel:+2349133126689">09133126689</a></span>`;
+  if(!window.EmzyDB?.cloud)return;
+  const u=await EmzyDB.auth.user().catch(()=>null);
+  if(u&&u.notice!==NOTICE.version&&!legal)showNotice();
   const slot=document.querySelector('[data-account]');
-  if(slot&&window.EmzyDB?.cloud){
-   const u=await EmzyDB.auth.user().catch(()=>null);
+  if(slot){
    slot.innerHTML=`<a href="account.html">${u?esc(u.name):'Sign in'}</a>${u?.role==='admin'?'<a href="admin.html">Admin ↗</a>':''}`;
   }
  });
- window.Eynex={esc,safeSrc,okSrc,sanitize,page,pageInner,sheet,toast,reveal,tilt,calm};
+ window.Eynex={NOTICE,esc,safeSrc,okSrc,sanitize,page,pageInner,sheet,toast,reveal,tilt,calm};
 })();

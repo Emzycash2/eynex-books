@@ -89,3 +89,4 @@ body.locked{overflow:hidden}
  .field input,.field textarea,.field select,.shelf-tools input,.shelf-tools select{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}}
+.modal-backdrop.notice{z-index:55}.notice p{font-size:13px;line-height:1.65}.notice a,.notice-box a{text-decoration:underline}.notice-box{border:1px solid #d9d6cc;background:#fff;padding:2px 14px;margin:14px 0 0;font-size:12px;line-height:1.65}

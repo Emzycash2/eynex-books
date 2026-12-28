@@ -82,8 +82,9 @@
  const auth={
   async user(){if(!cloud)return null;const {data}=await sb.auth.getSession();const u=data.session?.user;if(!u)return null;
    const p=must(await sb.from('profiles').select('display_name,role').eq('id',u.id).maybeSingle());
-   return {id:u.id,email:u.email,name:p?.display_name||u.email.split('@')[0],role:p?.role||'reader',token:data.session.access_token};},
-  async signUp(email,password,name){return must(await sb.auth.signUp({email,password,options:{data:{display_name:name,accepted_terms:new Date().toISOString()},emailRedirectTo:new URL('account.html',location.href).href}}));},
+   return {id:u.id,email:u.email,notice:u.user_metadata?.notice||'',name:p?.display_name||u.email.split('@')[0],role:p?.role||'reader',token:data.session.access_token};},
+  async ackNotice(version){must(await sb.auth.updateUser({data:{notice:version,notice_read_at:new Date().toISOString()}}));},
+  async signUp(email,password,name,notice){return must(await sb.auth.signUp({email,password,options:{data:{display_name:name,accepted_terms:new Date().toISOString(),notice,notice_read_at:new Date().toISOString()},emailRedirectTo:new URL('account.html',location.href).href}}));},
   async signIn(email,password){return must(await sb.auth.signInWithPassword({email,password}));},
   async signOut(){must(await sb.auth.signOut());},
   async reset(email){must(await sb.auth.resetPasswordForEmail(email,{redirectTo:new URL('account.html',location.href).href}));},

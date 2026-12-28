@@ -26,12 +26,13 @@
   box.innerHTML=`<h1>${up?'Create your account':forgot?'Reset password':'Sign in'}</h1><form id="f" class="book-form">
   ${up?field('Name','name="name" required maxlength="60" autocomplete="name"'):''}${field('Email','name="email" type="email" required autocomplete="email"')}
   ${forgot?'':field('Password',`name="password" type="password" minlength="8" required autocomplete="${up?'new-password':'current-password'}"`)}
+  ${up?`<div class="notice-box">${Eynex.NOTICE.html}</div><label class="check"><input type="checkbox" required> I have read the AI notice above.</label>`:''}
   ${up?'<label class="check"><input type="checkbox" required> I accept the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</label><label class="check"><input type="checkbox" required> I am 18 or older, or my parent or guardian has given permission.</label>':''}
   <div class="form-actions"><button class="button button-dark">${up?'Create account':forgot?'Send reset link':'Sign in'}</button></div></form>
   <p>${mode==='in'?'<button class="link" data-m="up">Create an account</button> · <button class="link" data-m="forgot">Forgot password?</button>':'<button class="link" data-m="in">Back to sign in</button>'}</p>`;
   box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
   submit(async d=>{
-   if(up){const r=await A.signUp(d.email,d.password,d.name.trim());if(!r.session){box.innerHTML='<h1>Check your email</h1><p>Tap the confirmation link we sent you, then sign in.</p>';return;}}
+   if(up){const r=await A.signUp(d.email,d.password,d.name.trim(),Eynex.NOTICE.version);if(!r.session){box.innerHTML='<h1>Check your email</h1><p>Tap the confirmation link we sent you, then sign in.</p>';return;}}
    else if(forgot){await A.reset(d.email);toast('If that email has an account, a link is on its way.');return;}
    else await A.signIn(d.email,d.password);
    render();
