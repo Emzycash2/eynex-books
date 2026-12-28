@@ -9,8 +9,11 @@
  const localBooks=async()=>(await get('books'))||[];
 
  const cfg=window.EYNEX_CONFIG||{};
- const cloud=!!(cfg.supabaseUrl&&cfg.supabaseKey&&window.supabase);
- const sb=cloud?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey):null;
+ /* forgive common paste mistakes: spaces, missing https://, extra /rest/v1 on the end */
+ let url=String(cfg.supabaseUrl||'').trim(),key=String(cfg.supabaseKey||'').trim();
+ if(url){try{url=new URL(/^https?:\/\//i.test(url)?url:'https://'+url).origin;}catch(e){console.error('Check supabaseUrl in js/config.js');url='';}}
+ const cloud=!!(url&&key&&window.supabase);
+ const sb=cloud?window.supabase.createClient(url,key):null;
  const must=r=>{if(r.error)throw new Error(r.error.message);return r.data;};
 
  const id=(p='book')=>p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
