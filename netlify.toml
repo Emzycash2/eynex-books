@@ -2,6 +2,11 @@
   publish = "."
   functions = "netlify/functions"
 
+[build.environment]
+  # These two are public by design (the browser needs them; database rules protect the data).
+  # The Gemini key is NOT listed, so Netlify still scans for it.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY"
+
 [[headers]]
   for = "/*"
   [headers.values]
