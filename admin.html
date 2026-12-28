@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin — EYNEX BOOKS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/enhance.css"></head>
+<body class="admin-body">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E</span><span>EYNEX <b>BOOKS</b></span></a><nav><a href="index.html">View library ↗</a></nav><span class="admin-badge" id="admin-badge">LOCAL ADMIN</span></header>
+<main class="admin-main" id="gate" hidden></main>
+<main class="admin-main" id="studio" hidden>
+  <div class="admin-intro"><div><div class="eyebrow dark"><span class="eyebrow-line"></span> PUBLISHING STUDIO</div><h1>Your stories.<br><em>Your library.</em></h1><p>Build your collection, organise chapters and prepare books for readers.</p></div><div class="admin-stat"><strong id="total-books">0</strong><span>BOOKS IN LIBRARY</span></div></div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar"><button class="side-item" data-panel="overview">◔ &nbsp; Overview</button><button class="side-item selected" data-panel="books">▤ &nbsp; Your books</button><button class="side-item" data-panel="create">＋ &nbsp; Add a book</button><button class="side-item" data-panel="trash">♺ &nbsp; Trash</button><button class="side-item cloud-only" data-panel="readers">☺ &nbsp; Readers</button><button class="side-item cloud-only" data-panel="reports">⚑ &nbsp; Reports</button><button class="side-item" data-panel="settings">⚙ &nbsp; Settings</button><div class="sidebar-divider"></div><button class="side-item" id="import-book-btn">✦ &nbsp; Import a book file</button><button class="side-item" id="export-btn">⇩ &nbsp; Export library</button><label class="side-item import-label">⇧ &nbsp; Import library<input type="file" id="import-file" accept=".json,application/json" hidden></label><p class="sidebar-help"><span id="save-where">Your library is saved in this browser.</span> Export backups regularly.</p></aside>
+    <section class="admin-content">
+      <div id="panel-books" class="panel active"><div class="panel-head"><div><span class="eyebrow dark">COLLECTION MANAGER</span><h2>Your books</h2></div><button class="button button-dark" id="new-book-btn">＋ New book</button></div><div class="shelf-tools"><input type="search" id="admin-search" placeholder="Search books" aria-label="Search books"><select id="admin-filter" aria-label="Filter"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option></select><select id="admin-sort" aria-label="Sort"><option value="new">Newest</option><option value="edited">Last edited</option><option value="title">Title A–Z</option></select></div><div id="admin-book-list" class="admin-book-list"></div></div>
+      <div id="panel-create" class="panel"><div class="panel-head"><div><span class="eyebrow dark">NEW TITLE</span><h2 id="form-heading">Add a book</h2></div></div>
+        <form id="book-form" class="book-form">
+          <input type="hidden" id="book-id">
+          <div class="form-grid"><label class="field full">Book title<input id="book-title" required maxlength="100" placeholder="e.g. DEBUKA"></label>
+          <label class="field">Author / creator<input id="book-author" maxlength="80" placeholder="e.g. Emzycash"></label>
+          <label class="field">Category<input id="book-category" maxlength="50" placeholder="e.g. Manga / Fantasy"></label>
+          <label class="field full">Short description<textarea id="book-description" rows="3" maxlength="500" placeholder="Tell readers what this story is about..."></textarea></label>
+          <label class="field">Publication status<select id="book-status"><option value="draft">Draft — only in admin</option><option value="published">Published — show in library</option></select></label>
+          <label class="field">Cover image<input type="file" id="book-cover" accept="image/*"><small>Portrait artwork works best.</small></label></div>
+          <label class="check"><input type="checkbox" id="book-featured"> Feature this book at the top of the library</label><label class="check"><input type="checkbox" id="book-rights" required> I wrote or own this work, or I have permission to publish it.</label>
+          <div class="form-actions"><button type="button" class="button button-ghost" id="cancel-form">Cancel</button><button class="button button-dark" type="submit">Save book <span>→</span></button></div>
+        </form>
+      </div>
+      <div id="panel-detail" class="panel"><div class="panel-head"><div><span class="eyebrow dark">BOOK CONTENT</span><h2 id="detail-title">Manage book</h2><p id="detail-subtitle" class="muted"></p></div><button class="button button-ghost" id="back-books">← All books</button></div>
+        <div class="content-toolbar"><button class="button button-dark" id="add-chapter">＋ Add chapter</button><button class="button button-ghost" id="import-into">✦ Import file into this book</button><button class="button button-ghost" id="preview-book">▶ Preview</button><button class="button button-ghost" id="edit-current">Edit book details</button></div><p class="muted">Drag pages to arrange them, even between chapters. Drag ≡ to reorder chapters. Tap a page to edit it.</p>
+        <div id="chapter-list"></div>
+      </div>
+      <div id="panel-overview" class="panel"><div class="panel-head"><div><span class="eyebrow dark">AT A GLANCE</span><h2>Overview</h2></div></div><div id="stats" class="stats"></div><h3>Recently edited</h3><div id="recent" class="admin-book-list"></div></div>
+      <div id="panel-trash" class="panel"><div class="panel-head"><div><span class="eyebrow dark">RECOVERY</span><h2>Trash</h2></div></div><div id="trash-list" class="admin-book-list"></div></div>
+      <div id="panel-readers" class="panel"><div class="panel-head"><div><span class="eyebrow dark">ACCOUNTS</span><h2>Readers</h2></div></div><div id="reader-list" class="admin-book-list"></div></div>
+      <div id="panel-reports" class="panel"><div class="panel-head"><div><span class="eyebrow dark">TAKEDOWNS & MESSAGES</span><h2>Reports</h2></div></div><div id="report-list" class="admin-book-list"></div></div>
+      <div id="panel-settings" class="panel"><div class="panel-head"><div><span class="eyebrow dark">SITE</span><h2>Settings</h2></div></div>
+        <form id="settings-form" class="book-form"><label class="field">Announcement shown on the home page<input id="set-announce" maxlength="160" placeholder="e.g. New chapter every Friday"></label><label class="check cloud-only"><input type="checkbox" id="set-login"> Readers must sign in to open books</label><div class="form-actions"><button class="button button-dark">Save settings</button></div></form>
+        <div class="cloud-only"><h3>Move books from this browser</h3><p class="muted">Copies books saved in this browser before you connected Supabase.</p><button class="button button-ghost" id="migrate-btn">⇧ Upload local books</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="legal-foot" data-footer></footer>
+<div class="modal-backdrop" id="chapter-modal" hidden><div class="modal"><button class="modal-close" id="close-modal">×</button><span class="eyebrow dark">CHAPTER EDITOR</span><h2 id="chapter-modal-title">Add chapter</h2><form id="chapter-form"><input type="hidden" id="chapter-id"><label class="field">Chapter title<input id="chapter-title" required placeholder="e.g. Chapter 1 — The Beginning"></label><label class="field">Chapter number<input id="chapter-number" type="number" min="1" value="1" required></label><label class="field">Page images<input id="chapter-pages" type="file" accept="image/*" multiple><small>Select pages in reading order. You can add more pages later.</small></label><div id="existing-pages" class="existing-pages"></div><div class="form-actions"><button type="button" class="button button-ghost" id="cancel-chapter">Cancel</button><button class="button button-dark">Save chapter</button></div></form></div></div>
+<div class="modal-backdrop" id="import-modal" hidden><div class="modal"><button class="modal-close" data-close>×</button><span class="eyebrow dark">SMART IMPORT</span><h2>Import a file</h2><form id="import-form">
+<label class="field">Files<input type="file" id="doc-files" multiple required accept=".pdf,.docx,.epub,.txt,.md,.html,.htm,.zip,image/*"><small>PDF, Word (.docx), EPUB, TXT, Markdown, HTML, images or a ZIP of images.</small></label>
+<fieldset class="choices"><legend>How should it come in?</legend><label><input type="radio" name="mode" value="edit" checked> <b>Make editable</b> — turn text into pages you can type into</label><label><input type="radio" name="mode" value="keep"> <b>Keep as it is</b> — only break it into pages to arrange</label></fieldset>
+<label class="check" id="ai-row"><input type="checkbox" id="use-ai"> ✨ Let AI clean up the text and read scanned pages (sends the content to an AI provider)</label>
+<label class="check"><input type="checkbox" id="import-rights" required> I own this file or have permission to publish it.</label>
+<p class="muted" id="import-status" aria-live="polite"></p>
+<div class="form-actions"><button type="button" class="button button-ghost" data-close>Cancel</button><button class="button button-dark" id="import-go">Import</button></div></form></div></div>
+
+<div class="studio" id="editor" hidden>
+<div class="studio-bar"><button class="tiny-btn" id="ed-close">← Done</button><strong id="ed-label">Page</strong><span class="muted" id="ed-saved"></span><span class="grow"></span><button class="tiny-btn" id="ed-prev">‹ Prev</button><button class="tiny-btn" id="ed-next">Next ›</button><button class="tiny-btn" id="ed-new">＋ New page</button></div>
+<div class="studio-tools" id="write-tools">
+<select data-cmd="formatBlock" aria-label="Style"><option value="p">Paragraph</option><option value="h1">Title</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="blockquote">Quote</option></select>
+<select data-cmd="fontName" aria-label="Font"><option value="Georgia">Serif</option><option value="DM Sans">Sans</option><option value="Playfair Display">Display</option><option value="Comic Sans MS">Comic</option><option value="Courier New">Typewriter</option></select>
+<select data-cmd="fontSize" aria-label="Size"><option value="3">Normal</option><option value="2">Small</option><option value="4">Large</option><option value="5">Larger</option><option value="6">Huge</option></select>
+<button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strike"><s>S</s></button>
+<label title="Text colour">A<input type="color" data-cmd="foreColor" value="#22232b"></label><label title="Highlight">▧<input type="color" data-cmd="hiliteColor" value="#fff3a3"></label>
+<button data-cmd="justifyLeft" title="Align left">⇤</button><button data-cmd="justifyCenter" title="Centre">↔</button><button data-cmd="justifyRight" title="Align right">⇥</button><button data-cmd="justifyFull" title="Justify">☰</button>
+<button data-cmd="insertUnorderedList" title="Bullets">• List</button><button data-cmd="insertOrderedList" title="Numbers">1. List</button><button data-cmd="insertHorizontalRule" title="Divider">―</button>
+<button data-cmd="undo" title="Undo">↶</button><button data-cmd="redo" title="Redo">↷</button><button data-cmd="removeFormat" title="Clear formatting">Tx</button>
+<button id="ed-image">🖼 Picture</button><button id="ed-sketch">✎ Draw a picture</button><button id="ed-split" hidden>⤵ Move overflow to next page</button><button id="ed-ai">✨ AI tidy</button>
+<input type="file" id="ed-image-file" accept="image/*" hidden></div>
+<div class="studio-tools" id="draw-tools" hidden>
+<button data-tool="pen" class="on">✎ Pen</button><button data-tool="marker">▍Marker</button><button data-tool="eraser">⌫ Eraser</button><button data-tool="line">╱ Line</button><button data-tool="rect">▭ Box</button><button data-tool="ellipse">◯ Oval</button><button data-tool="fill">▨ Fill</button><button data-tool="text">T Text</button>
+<label>Colour<input type="color" id="draw-color" value="#171923"></label><label>Size<input type="range" id="draw-size" min="1" max="60" value="5"></label>
+<button id="draw-undo">↶</button><button id="draw-redo">↷</button><button id="draw-image">🖼 Picture</button><button id="draw-clear">Clear</button><button id="draw-done" class="on">✓ Use drawing</button>
+<input type="file" id="draw-image-file" accept="image/*" hidden></div>
+<div class="studio-desk" id="desk"><div class="paper" id="paper"><div class="page-content" id="write-area" contenteditable="true" spellcheck="true" data-placeholder="Start typing your story…"></div><canvas id="draw-area" width="900" height="1200" hidden></canvas></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/config.js"></script><script src="js/vendor/supabase.js"></script><script src="js/storage.js"></script><script src="js/common.js"></script><script src="js/vendor/Sortable.min.js"></script><script src="js/vendor/jszip.min.js"></script><script src="js/vendor/mammoth.browser.min.js"></script><script src="js/importer.js"></script><script src="js/editor.js"></script><script src="js/admin.js"></script></body></html>

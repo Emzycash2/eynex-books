@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10121b">
+<title>Reading — EYNEX BOOKS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/enhance.css">
+</head>
+<body class="reader-body">
+<header class="reader-top"><a class="brand" href="index.html"><span class="brand-mark">E</span><span>EYNEX <b>BOOKS</b></span></a><div class="reader-book-title" id="reader-book-title">Loading book…</div><a href="index.html" class="reader-back">← Library</a></header>
+<main class="reader-main" id="reader-main">
+<div class="reader-heading"><div><span class="eyebrow">NOW READING</span><h1 id="reader-chapter-title">Chapter</h1></div><select id="chapter-select" aria-label="Choose chapter"></select></div>
+<div class="reader-tools"><button id="mode-btn" title="Single or double page (D)">▥ Double page</button><button id="fullscreen-btn" title="Fullscreen (F)">⛶ Fullscreen</button><button id="fav-btn" aria-pressed="false">♡ Save</button><button id="sound-btn" aria-pressed="false">♪ Page sound</button><button id="speak-btn">▶ Read aloud</button></div>
+<div class="reader-stage" id="stage"><button class="page-arrow prev" id="prev-page" aria-label="Previous page">‹</button><div class="page-frame" id="page-frame"><div class="page-placeholder">Opening…</div></div><button class="page-arrow next" id="next-page" aria-label="Next page">›</button></div>
+<div class="reader-controls"><button id="first-page">FIRST</button><div class="progress-wrap"><input type="range" id="scrub" min="1" max="1" value="1" aria-label="Jump to page"><span id="page-counter">PAGE 0 / 0</span></div><button id="last-page">LAST</button></div>
+<p class="reader-hint">Click or drag a page corner to turn it. Swipe on phones. Arrow keys work too.</p>
+</main><footer class="legal-foot" data-footer></footer>
+<script src="js/config.js"></script><script src="js/vendor/supabase.js"></script><script src="js/storage.js"></script><script src="js/common.js"></script><script src="js/vendor/page-flip.browser.js"></script><script src="js/reader.js"></script></body></html>

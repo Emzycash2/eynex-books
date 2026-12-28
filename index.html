@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>EYNEX BOOKS — Stories worth opening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/enhance.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span><span>EYNEX <b>BOOKS</b></span></a>
+    <nav><a class="active" href="index.html">Library</a><a href="#about">About</a></nav>
+    <span class="account-slot" data-account><a class="admin-link" href="admin.html">Admin <span>↗</span></a></span>
+  </header>
+  <div class="announce" id="announce" hidden></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL READING ROOM</div>
+        <h1>Stories worth<br><em>opening.</em></h1>
+        <p>A home for bold worlds, unforgettable characters and stories that stay with you.</p>
+        <a class="button button-light" href="#collection">Explore the library <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-book" id="hero-book"><div class="hero-leaf l1"></div><div class="hero-leaf l2"></div><div class="hero-leaf l3"></div><div class="hero-book-spine"></div><div class="hero-book-content"><small>EYNEX BOOKS PRESENTS</small><strong>THE<br>WORLD<br>IS YOURS</strong><span>VOL. 01</span></div></div>
+        <div class="hero-glow"></div>
+        <div class="hero-caption">A NEW CHAPTER<br>BEGINS HERE.</div>
+      </div>
+      <div class="hero-bottom"><span>INDEPENDENT STORIES. INFINITE WORLDS.</span><span>EST. 2026&nbsp;&nbsp; / &nbsp;&nbsp;EYNEX BOOKS</span></div>
+    </section>
+
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Find your next <em>world.</em></h2></div>
+        <div class="collection-note">A growing collection of original stories<br>and creative works.</div>
+      </div>
+      <div class="filter-row"><span id="book-count">YOUR BOOKSHELF</span><span>ALL TITLES <b>✦</b></span></div>
+      <div class="shelf-tools"><input type="search" id="search" placeholder="Search title, author or category" aria-label="Search books"><select id="category" aria-label="Category"><option value="">All categories</option></select></div>
+      <div id="book-grid" class="book-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><div class="empty-icon">＋</div><h3>Your bookshelf is waiting.</h3><p>Add your first title from the admin dashboard.</p><a class="button button-dark" href="admin.html">Open admin dashboard</a></div>
+    </section>
+    <section class="quote-band" id="about"><span class="quote-mark">“</span><p>Every book is a doorway.<br><em>Choose one and step inside.</em></p><span class="quote-credit">THE EYNEX BOOKS PHILOSOPHY</span></section>
+  </main>
+  <footer class="legal-foot" data-footer></footer>
+  <script src="js/config.js"></script><script src="js/vendor/supabase.js"></script><script src="js/storage.js"></script><script src="js/common.js"></script><script src="js/app.js"></script>
+</body></html>
